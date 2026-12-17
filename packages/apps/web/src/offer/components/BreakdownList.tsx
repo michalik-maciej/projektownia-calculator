@@ -4,6 +4,7 @@ import { COMPONENT_CATEGORIES } from "@/schemas/inventory/Component.schema"
 import { OfferOutput } from "@/schemas/Offer.schema"
 
 import { textFigure, textSection } from "../../core/ui/typography"
+import { useIsAdmin } from "../../user/hooks/useIsAdmin"
 import { CATEGORY_LABELS } from "../helpers/categoryLabels"
 import { formatPrice } from "../helpers/formatPrice"
 
@@ -11,11 +12,14 @@ const priceCell = `px-3 text-right print:hidden ${textFigure}`
 
 export function BreakdownList({
   breakdown,
-  pricing,
+  pricing: offerPricing,
 }: {
   breakdown: OfferOutput["breakdown"] | undefined
   pricing?: OfferOutput["pricing"]
 }) {
+  const isAdmin = useIsAdmin()
+  const pricing = isAdmin ? offerPricing : undefined
+
   if (!breakdown) {
     return <p className="text-sm text-muted-foreground">liczenie…</p>
   }
