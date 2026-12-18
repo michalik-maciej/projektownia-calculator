@@ -1,66 +1,64 @@
-import { Copy, Trash2 } from "lucide-react"
-import { useId } from "react"
-import {
-  Controller,
-  useFormContext,
-  useFormState,
-  useWatch,
-} from "react-hook-form"
+import { Copy, Loader2, Trash2 } from "lucide-react"
+import { Ref, useId } from "react"
+import { Controller, useFormContext, useWatch } from "react-hook-form"
 
 import { OfferInput, OfferOutput } from "@/schemas/Offer.schema"
 
 import { Badge } from "../../../core/ui/badge"
 import { Button } from "../../../core/ui/button"
-import { Input } from "../../../core/ui/input"
 import { Label } from "../../../core/ui/label"
 import { Switch } from "../../../core/ui/switch"
-import { textFigure, textName } from "../../../core/ui/typography"
+import { textName } from "../../../core/ui/typography"
 import { formatLayoutCode } from "../../helpers/formatLayoutCode"
 import { getLayoutName } from "../../helpers/getLayoutName"
 import { LayoutCode } from "../LayoutCode"
 
-const MIN_LAYOUT_COUNT = 1
-
 export function LayoutPlanHeader({
-  hasLayoutCount = true,
+  dragHandleRef,
   isSelected,
   layoutIndex,
   onDuplicate,
   onRemove,
   preview,
 }: {
-  hasLayoutCount?: boolean
+  dragHandleRef: Ref<HTMLDivElement>
   isSelected: boolean
   layoutIndex: number
   onDuplicate: () => void
   onRemove: () => void
   preview: OfferOutput["layouts"][number] | undefined
 }) {
-  const { control, getFieldState, register } = useFormContext<OfferInput>()
+  const { control } = useFormContext<OfferInput>()
   const inOfferId = useId()
-  const layoutCountId = useId()
   const layout = useWatch({ control, name: `layouts.${layoutIndex}` })
-  const layoutCountName = `layouts.${layoutIndex}.numberOfLayouts` as const
-  const formState = useFormState({ control, name: layoutCountName })
-  const layoutCountError = getFieldState(layoutCountName, formState).error
-    ?.message
 
   if (!layout) return null
 
   return (
     <header className="flex flex-wrap items-center justify-between gap-4">
-      <div className="flex items-center gap-3">
-        <LayoutCode
-          code={formatLayoutCode(layoutIndex, layout)}
-          isHighlighted={isSelected}
+      <div className="relative flex items-center">
+        <Loader2
+          aria-label="Zapisywanie kolejności"
+          className="absolute top-1/2 right-full mr-3 hidden h-5 w-5 -translate-y-1/2 animate-spin text-muted-foreground group-data-saving/layout:block"
         />
-        <span className={textName}>{getLayoutName(layout)}</span>
-        <p className="font-mono text-xs text-muted-foreground">
-          {preview?.description ?? "liczenie…"}
-        </p>
-        {layout.drawingRunNumber !== undefined && (
-          <Badge variant="outline">PDF ({layout.drawingRunNumber})</Badge>
-        )}
+        <div
+          aria-label="Przeciągnij, żeby zmienić kolejność ciągu"
+          data-drag-handle
+          className="flex cursor-grab items-center gap-3 transition-opacity duration-150 hover:opacity-60 active:cursor-grabbing group-data-dragging/layout:opacity-60 group-data-saving/layout:opacity-60"
+          ref={dragHandleRef}
+        >
+          <LayoutCode
+            code={formatLayoutCode(layoutIndex, layout)}
+            isHighlighted={isSelected}
+          />
+          <span className={textName}>{getLayoutName(layout)}</span>
+          <p className="font-mono text-xs text-muted-foreground">
+            {preview?.description ?? "liczenie…"}
+          </p>
+          {layout.drawingRunNumber !== undefined && (
+            <Badge variant="outline">PDF ({layout.drawingRunNumber})</Badge>
+          )}
+        </div>
       </div>
       <div className="flex items-center gap-2">
         <Label
@@ -81,37 +79,6 @@ export function LayoutPlanHeader({
             />
           )}
         />
-        {hasLayoutCount && (
-          <>
-            <ActionDivider />
-            <Label
-              className="text-sm text-muted-foreground"
-              htmlFor={layoutCountId}
-            >
-              Liczba ciągów
-            </Label>
-            <div className="relative">
-              <Input
-                {...register(layoutCountName, {
-                  valueAsNumber: true,
-                  validate: (value) =>
-                    (Number.isInteger(value) && value >= MIN_LAYOUT_COUNT) ||
-                    `Minimum ${MIN_LAYOUT_COUNT}`,
-                })}
-                aria-invalid={!!layoutCountError}
-                className={`h-8 w-14 text-center ${textFigure} md:text-[15px]`}
-                id={layoutCountId}
-                min={MIN_LAYOUT_COUNT}
-                type="number"
-              />
-              {layoutCountError && (
-                <span className="absolute top-full left-1/2 mt-1 -translate-x-1/2 text-xs whitespace-nowrap text-destructive">
-                  {layoutCountError}
-                </span>
-              )}
-            </div>
-          </>
-        )}
         <ActionDivider />
         <Button
           aria-label="Powiel ciąg"

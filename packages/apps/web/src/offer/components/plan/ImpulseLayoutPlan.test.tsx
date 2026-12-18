@@ -41,6 +41,7 @@ function Harness() {
     <QueryClientProvider client={queryClient}>
       <FormProvider {...form}>
         <ImpulseLayoutPlan
+          dragHandleRef={null}
           layoutIndex={0}
           onDuplicate={() => {}}
           onRemove={() => {}}

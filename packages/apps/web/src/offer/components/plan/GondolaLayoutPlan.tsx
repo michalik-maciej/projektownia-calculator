@@ -1,5 +1,5 @@
 import { Link, Plus, Trash2, TriangleAlert, Unlink } from "lucide-react"
-import { useEffect, useState } from "react"
+import { Ref, useEffect, useState } from "react"
 import { useFieldArray, useFormContext, useWatch } from "react-hook-form"
 
 import { GondolaSide } from "@/schemas/LayoutGondola.schema"
@@ -35,6 +35,7 @@ const END_CAP_LABELS: Record<EndCapPart, string> = {
 }
 
 export function GondolaLayoutPlan({
+  dragHandleRef,
   layoutIndex,
   onDuplicate,
   onRemove,
@@ -47,6 +48,7 @@ export function GondolaLayoutPlan({
   selectedShelfIndex,
   selectedUnitIndex,
 }: {
+  dragHandleRef: Ref<HTMLDivElement>
   layoutIndex: number
   onDuplicate: () => void
   onRemove: () => void
@@ -267,6 +269,7 @@ export function GondolaLayoutPlan({
   return (
     <article className="flex flex-col gap-3">
       <LayoutPlanHeader
+        dragHandleRef={dragHandleRef}
         isSelected={selectedUnitIndex !== null}
         layoutIndex={layoutIndex}
         onDuplicate={onDuplicate}

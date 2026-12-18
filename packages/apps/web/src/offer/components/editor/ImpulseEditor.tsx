@@ -106,6 +106,11 @@ export function ImpulseEditor({
           options={[...SIDE_OPTIONS.baseCover]}
           value={baseCoverVariant}
         />
+        <CountStepper
+          label="Liczba ciągów"
+          min={1}
+          name={`${layoutPath}.numberOfLayouts`}
+        />
       </div>
 
       <div className="flex flex-col gap-2 rounded-lg border bg-background p-4">

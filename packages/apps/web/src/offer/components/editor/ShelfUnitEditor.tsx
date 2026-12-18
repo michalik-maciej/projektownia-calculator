@@ -81,6 +81,13 @@ export function ShelfUnitEditor({
             options={layoutHeights}
           />
         )}
+        {!isSingleModule && (
+          <CountStepper
+            label="Liczba ciągów"
+            min={1}
+            name={`layouts.${layoutIndex}.numberOfLayouts`}
+          />
+        )}
       </div>
       {!isSingleModule && (
         <div className="flex flex-col gap-2 rounded-lg border bg-background p-4">

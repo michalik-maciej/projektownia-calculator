@@ -48,6 +48,7 @@ function Harness({ sides }: { sides: [GondolaSide, GondolaSide] }) {
     <QueryClientProvider client={queryClient}>
       <FormProvider {...form}>
         <GondolaLayoutPlan
+          dragHandleRef={null}
           layoutIndex={0}
           onDuplicate={() => {}}
           onRemove={() => {}}

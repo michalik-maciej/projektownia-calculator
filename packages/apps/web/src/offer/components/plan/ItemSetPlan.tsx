@@ -1,3 +1,4 @@
+import { Ref } from "react"
 import { useFormContext, useWatch } from "react-hook-form"
 import { useQuery } from "@tanstack/react-query"
 
@@ -13,6 +14,7 @@ import { ComponentQuantityFields } from "../editor/ComponentQuantityFields"
 import { EditorPanel, PanelTab } from "../editor/EditorPanel"
 
 export function ItemSetPlan({
+  dragHandleRef,
   isSelected,
   layoutIndex,
   onDuplicate,
@@ -22,6 +24,7 @@ export function ItemSetPlan({
   panelTab,
   preview,
 }: {
+  dragHandleRef: Ref<HTMLDivElement>
   isSelected: boolean
   layoutIndex: number
   onDuplicate: () => void
@@ -40,7 +43,7 @@ export function ItemSetPlan({
   return (
     <article className="flex flex-col gap-3">
       <LayoutPlanHeader
-        hasLayoutCount={false}
+        dragHandleRef={dragHandleRef}
         isSelected={isSelected}
         layoutIndex={layoutIndex}
         onDuplicate={onDuplicate}

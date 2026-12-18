@@ -28,6 +28,7 @@ function Harness() {
   return (
     <FormProvider {...form}>
       <LayoutPlanHeader
+        dragHandleRef={null}
         isSelected={false}
         layoutIndex={0}
         onDuplicate={() => {}}
@@ -52,13 +53,5 @@ describe("LayoutPlanHeader", () => {
 
     expect(inOffer).toBeChecked()
     expect(screen.getByText("PDF (5)")).toBeInTheDocument()
-  })
-
-  it("asks for at least one run when the run count is cleared", async () => {
-    render(<Harness />)
-
-    fireEvent.change(screen.getByRole("spinbutton"), { target: { value: "" } })
-
-    expect(await screen.findByText("Minimum 1")).toBeInTheDocument()
   })
 })

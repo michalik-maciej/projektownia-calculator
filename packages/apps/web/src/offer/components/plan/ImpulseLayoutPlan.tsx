@@ -1,3 +1,4 @@
+import { Ref } from "react"
 import { useFieldArray, useFormContext, useWatch } from "react-hook-form"
 
 import { IMPULSE_FRONT_DEPTH } from "@/schemas/LayoutImpulse.schema"
@@ -15,6 +16,7 @@ import { EditorPanel, PanelTab } from "../editor/EditorPanel"
 import { ImpulseEditor } from "../editor/ImpulseEditor"
 
 export function ImpulseLayoutPlan({
+  dragHandleRef,
   layoutIndex,
   onDuplicate,
   onRemove,
@@ -26,6 +28,7 @@ export function ImpulseLayoutPlan({
   selectedShelfIndex,
   selectedUnitIndex,
 }: {
+  dragHandleRef: Ref<HTMLDivElement>
   layoutIndex: number
   onDuplicate: () => void
   onRemove: () => void
@@ -70,6 +73,7 @@ export function ImpulseLayoutPlan({
   return (
     <article className="flex flex-col gap-3">
       <LayoutPlanHeader
+        dragHandleRef={dragHandleRef}
         isSelected={selectedUnitIndex !== null}
         layoutIndex={layoutIndex}
         onDuplicate={onDuplicate}

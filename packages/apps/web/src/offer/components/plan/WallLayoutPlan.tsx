@@ -1,3 +1,4 @@
+import { Ref } from "react"
 import { useFieldArray, useFormContext, useWatch } from "react-hook-form"
 
 import { OfferInput, OfferOutput } from "@/schemas/Offer.schema"
@@ -18,6 +19,7 @@ import { ShelfUnitEditor } from "../editor/ShelfUnitEditor"
 type LayoutPreview = OfferOutput["layouts"][number]
 
 export function WallLayoutPlan({
+  dragHandleRef,
   layoutIndex,
   onDuplicate,
   onRemove,
@@ -29,6 +31,7 @@ export function WallLayoutPlan({
   selectedShelfIndex,
   selectedUnitIndex,
 }: {
+  dragHandleRef: Ref<HTMLDivElement>
   layoutIndex: number
   onDuplicate: () => void
   onRemove: () => void
@@ -79,6 +82,7 @@ export function WallLayoutPlan({
   return (
     <article className="flex flex-col gap-3">
       <LayoutPlanHeader
+        dragHandleRef={dragHandleRef}
         isSelected={selectedUnitIndex !== null}
         layoutIndex={layoutIndex}
         onDuplicate={onDuplicate}
