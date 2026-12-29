@@ -1,5 +1,6 @@
 import { ReactNode, useEffect, useRef, useState } from "react"
 import { FormProvider, useForm, useFormState, useWatch } from "react-hook-form"
+import { useRouterState } from "@tanstack/react-router"
 
 import { OfferInput, SavedOffer } from "@/schemas/Offer.schema"
 
@@ -8,6 +9,7 @@ import { createDefaultOfferInput } from "../helpers/createDefaultOfferInput"
 import { describeMissingComponent } from "../helpers/describeMissingComponent"
 import { HydratedOffer, useAutoSaveOffer } from "../hooks/useAutoSaveOffer"
 import { useOffer } from "../hooks/useOffer"
+import { useOfferUndo } from "../hooks/useOfferUndo"
 
 const AUTOSAVE_DEBOUNCE_MS = 800
 
@@ -20,6 +22,13 @@ export function OfferFormProvider({ children }: { children: ReactNode }) {
 
   const { control, getValues, reset } = form
   const { offer, offerId } = useOffer()
+  const pathname = useRouterState({
+    select: (state) => state.location.pathname,
+  })
+  const { clearHistory } = useOfferUndo({
+    form,
+    isShortcutEnabled: pathname === "/config",
+  })
 
   const hydratedRef = useRef<HydratedOffer | null>(null)
 
@@ -49,7 +58,8 @@ export function OfferFormProvider({ children }: { children: ReactNode }) {
 
     hydrate(offer)
     reset(offer.input)
-  }, [isDirty, isSaving, offer, reset])
+    clearHistory()
+  }, [clearHistory, isDirty, isSaving, offer, reset])
 
   const watchedValues = useWatch({ control })
 
