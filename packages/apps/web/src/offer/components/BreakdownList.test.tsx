@@ -109,4 +109,29 @@ describe("BreakdownList", () => {
       screen.getAllByRole("columnheader").map((th) => th.textContent),
     ).toEqual(["Element", "Ilość", "Nogi"])
   })
+
+  it("shows price strips in the strip colour and every other part in the metal colour", () => {
+    renderAs(
+      "USER",
+      <BreakdownList
+        breakdown={{
+          leg: [{ basePrice: 0, id: "leg", label: "Noga 180", quantity: 4 }],
+          priceStrip: [
+            { basePrice: 0, id: "strip", label: "Listwa 100", quantity: 2 },
+          ],
+        }}
+        colors={{
+          metal: { fill: "#3d4252", label: "grafitowy" },
+          priceStrip: { fill: "#ff0000", label: "czerwony" },
+        }}
+      />,
+    )
+
+    const colourOf = (label: string) =>
+      within(screen.getByText(label).closest("tr")!).getAllByRole("cell")[1]
+        ?.textContent
+
+    expect(colourOf("Noga 180")).toBe("grafitowy")
+    expect(colourOf("Listwa 100")).toBe("czerwony")
+  })
 })

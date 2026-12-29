@@ -3,18 +3,22 @@ import { Fragment } from "react"
 import { COMPONENT_CATEGORIES } from "@/schemas/inventory/Component.schema"
 import { OfferOutput } from "@/schemas/Offer.schema"
 
+import { ColorName } from "./ColorName"
 import { textFigure, textSection } from "../../core/ui/typography"
 import { useIsAdmin } from "../../user/hooks/useIsAdmin"
 import { CATEGORY_LABELS } from "../helpers/categoryLabels"
 import { formatPrice } from "../helpers/formatPrice"
+import { OfferColorSwatches } from "../hooks/useOfferColors"
 
 const priceCell = `px-3 text-right print:hidden ${textFigure}`
 
 export function BreakdownList({
   breakdown,
+  colors,
   pricing: offerPricing,
 }: {
   breakdown: OfferOutput["breakdown"] | undefined
+  colors?: OfferColorSwatches
   pricing?: OfferOutput["pricing"]
 }) {
   const isAdmin = useIsAdmin()
@@ -37,7 +41,8 @@ export function BreakdownList({
     )
   }
 
-  const columnCount = pricing ? 4 : 2
+  const leadingColumnCount = colors ? 3 : 2
+  const columnCount = leadingColumnCount + (pricing ? 2 : 0)
   const discountFactor = pricing ? 1 - pricing.discountPercentage / 100 : 1
 
   return (
@@ -47,6 +52,7 @@ export function BreakdownList({
       >
         <tr>
           <th className="px-3 py-2">Element</th>
+          {colors && <th className="px-3 py-2">Kolor</th>}
           <th className="px-3 py-2 text-right">Ilość</th>
           {pricing && (
             <>
@@ -70,6 +76,14 @@ export function BreakdownList({
             {items.map(({ basePrice, id, label, quantity }) => (
               <tr key={id}>
                 <td className="truncate px-3 py-1.5">{label}</td>
+                {colors && (
+                  <td className="px-3 whitespace-nowrap">
+                    <ColorName
+                      {...((category === "priceStrip" && colors.priceStrip) ||
+                        colors.metal)}
+                    />
+                  </td>
+                )}
                 <td className={`px-3 text-right ${textFigure}`}>{quantity}</td>
                 {pricing && (
                   <>
@@ -91,7 +105,10 @@ export function BreakdownList({
       {pricing && (
         <tfoot className="border-t-[1.5px] border-foreground print:hidden">
           <tr>
-            <th className={`px-3 py-2 text-left ${textSection}`} colSpan={2}>
+            <th
+              className={`px-3 py-2 text-left ${textSection}`}
+              colSpan={leadingColumnCount}
+            >
               Razem
             </th>
             <td className={priceCell} />
