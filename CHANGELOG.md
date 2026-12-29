@@ -1,5 +1,15 @@
 # Changelog
 
+## [1.11.0](https://github.com/michalik-maciej/projektownia-calculator/compare/v1.10.0...v1.11.0) (2026-12-29)
+
+
+### Features
+
+* reorder runs by dragging their handle ([88799fc](https://github.com/michalik-maciej/projektownia-calculator/commit/88799fc1ddf6f6aa70be6a76592d4f8b39b51c7d))
+* show breakdown prices to admins only ([8acb38c](https://github.com/michalik-maciej/projektownia-calculator/commit/8acb38c70ca6514e4dbd956518f7e2b4cb1add2b))
+* show each part's color in the order breakdown ([d067b54](https://github.com/michalik-maciej/projektownia-calculator/commit/d067b5457c3ac4fbf5418a5ec24a2daf1848dd12))
+* undo configurator changes with ctrl+z ([ef3f30c](https://github.com/michalik-maciej/projektownia-calculator/commit/ef3f30cb63d43831d17e3bfd7712ed537935d87e))
+
 ## [1.10.0](https://github.com/michalik-maciej/projektownia-calculator/compare/v1.9.0...v1.10.0) (2026-11-23)
 
 
