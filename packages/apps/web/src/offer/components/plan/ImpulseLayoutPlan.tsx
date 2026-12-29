@@ -76,8 +76,6 @@ export function ImpulseLayoutPlan({
         dragHandleRef={dragHandleRef}
         isSelected={selectedUnitIndex !== null}
         layoutIndex={layoutIndex}
-        onDuplicate={onDuplicate}
-        onRemove={onRemove}
         preview={preview}
       />
 
@@ -151,6 +149,8 @@ export function ImpulseLayoutPlan({
               {...(bays.fields.length > 1 && {
                 onRemoveBay: () => handleRemoveBay(selectedUnitIndex),
               })}
+              onDuplicateLayout={onDuplicate}
+              onRemoveLayout={onRemove}
               onSelectBay={onSelectUnit}
               onSelectShelf={onSelectShelf}
               selectedShelfIndex={selectedShelfIndex}

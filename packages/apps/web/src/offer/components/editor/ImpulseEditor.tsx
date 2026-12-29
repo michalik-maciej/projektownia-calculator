@@ -11,6 +11,7 @@ import { OfferInput } from "@/schemas/Offer.schema"
 import { ChoiceField } from "./ChoiceField"
 import { ComponentQuantityFields } from "./ComponentQuantityFields"
 import { CountStepper } from "./CountStepper"
+import { LayoutActions } from "./LayoutActions"
 import { OptionStepper } from "./OptionStepper"
 import { SectionLabel } from "./SectionLabel"
 import { SectionNavigator } from "./SectionNavigator"
@@ -41,7 +42,9 @@ export function ImpulseEditor({
   bayIndex,
   layoutIndex,
   onDuplicateBay,
+  onDuplicateLayout,
   onRemoveBay,
+  onRemoveLayout,
   onSelectBay,
   onSelectShelf,
   selectedShelfIndex,
@@ -50,7 +53,9 @@ export function ImpulseEditor({
   bayIndex: number
   layoutIndex: number
   onDuplicateBay: () => void
+  onDuplicateLayout: () => void
   onRemoveBay?: () => void
+  onRemoveLayout: () => void
   onSelectBay: (bayIndex: number) => void
   onSelectShelf: (shelfIndex: number) => void
   selectedShelfIndex: number
@@ -110,6 +115,10 @@ export function ImpulseEditor({
           label="Liczba ciągów"
           min={1}
           name={`${layoutPath}.numberOfLayouts`}
+        />
+        <LayoutActions
+          onDuplicate={onDuplicateLayout}
+          onRemove={onRemoveLayout}
         />
       </div>
 

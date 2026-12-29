@@ -1,11 +1,10 @@
-import { Copy, Loader2, Trash2 } from "lucide-react"
+import { Loader2 } from "lucide-react"
 import { Ref, useId } from "react"
 import { Controller, useFormContext, useWatch } from "react-hook-form"
 
 import { OfferInput, OfferOutput } from "@/schemas/Offer.schema"
 
 import { Badge } from "../../../core/ui/badge"
-import { Button } from "../../../core/ui/button"
 import { Label } from "../../../core/ui/label"
 import { Switch } from "../../../core/ui/switch"
 import { textName } from "../../../core/ui/typography"
@@ -17,15 +16,11 @@ export function LayoutPlanHeader({
   dragHandleRef,
   isSelected,
   layoutIndex,
-  onDuplicate,
-  onRemove,
   preview,
 }: {
   dragHandleRef: Ref<HTMLDivElement>
   isSelected: boolean
   layoutIndex: number
-  onDuplicate: () => void
-  onRemove: () => void
   preview: OfferOutput["layouts"][number] | undefined
 }) {
   const { control } = useFormContext<OfferInput>()
@@ -79,32 +74,7 @@ export function LayoutPlanHeader({
             />
           )}
         />
-        <ActionDivider />
-        <Button
-          aria-label="Powiel ciąg"
-          onClick={onDuplicate}
-          size="icon"
-          type="button"
-          variant="outline"
-        >
-          <Copy className="h-4 w-4" />
-        </Button>
-        <ActionDivider />
-        <Button
-          aria-label="Usuń ciąg"
-          className="text-destructive hover:text-destructive"
-          onClick={onRemove}
-          size="icon"
-          type="button"
-          variant="outline"
-        >
-          <Trash2 className="h-4 w-4" />
-        </Button>
       </div>
     </header>
   )
-}
-
-function ActionDivider() {
-  return <div aria-hidden className="h-1 w-1 mx-1 bg-foreground/80" />
 }

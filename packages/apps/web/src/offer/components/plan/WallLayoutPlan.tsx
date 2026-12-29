@@ -85,8 +85,6 @@ export function WallLayoutPlan({
         dragHandleRef={dragHandleRef}
         isSelected={selectedUnitIndex !== null}
         layoutIndex={layoutIndex}
-        onDuplicate={onDuplicate}
-        onRemove={onRemove}
         preview={preview}
       />
 
@@ -141,7 +139,9 @@ export function WallLayoutPlan({
             <ShelfUnitEditor
               key={selectedUnit.id}
               layoutIndex={layoutIndex}
+              onDuplicateLayout={onDuplicate}
               onDuplicateUnit={() => handleDuplicateUnit(selectedUnitIndex)}
+              onRemoveLayout={onRemove}
               {...(canRemoveUnit && {
                 onRemoveUnit: () => handleRemoveUnit(selectedUnitIndex),
               })}

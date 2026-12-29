@@ -5,6 +5,7 @@ import { OfferInput } from "@/schemas/Offer.schema"
 import { DEFAULT_SHELF_COUNT_BY_HEIGHT } from "@/schemas/ShelfDefaults"
 
 import { CountStepper } from "./CountStepper"
+import { LayoutActions } from "./LayoutActions"
 import { OptionsFields } from "./OptionsFields"
 import { OptionStepper } from "./OptionStepper"
 import { SectionLabel } from "./SectionLabel"
@@ -18,7 +19,9 @@ export function ShelfUnitEditor({
   areGondolaSidesUnlinked,
   isSingleModule = false,
   layoutIndex,
+  onDuplicateLayout,
   onDuplicateUnit,
+  onRemoveLayout,
   onRemoveUnit,
   onSelectShelf,
   onSelectUnit,
@@ -32,7 +35,9 @@ export function ShelfUnitEditor({
   areGondolaSidesUnlinked?: boolean
   isSingleModule?: boolean
   layoutIndex: number
+  onDuplicateLayout?: () => void
   onDuplicateUnit?: () => void
+  onRemoveLayout?: () => void
   onRemoveUnit?: () => void
   onSelectShelf: (shelfIndex: number) => void
   onSelectUnit: (unitIndex: number) => void
@@ -86,6 +91,12 @@ export function ShelfUnitEditor({
             label="Liczba ciągów"
             min={1}
             name={`layouts.${layoutIndex}.numberOfLayouts`}
+          />
+        )}
+        {onDuplicateLayout && onRemoveLayout && (
+          <LayoutActions
+            onDuplicate={onDuplicateLayout}
+            onRemove={onRemoveLayout}
           />
         )}
       </div>

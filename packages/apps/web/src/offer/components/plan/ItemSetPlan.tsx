@@ -12,6 +12,7 @@ import { isItemSetLayout } from "../../helpers/isItemSetLayout"
 import { BreakdownList } from "../BreakdownList"
 import { ComponentQuantityFields } from "../editor/ComponentQuantityFields"
 import { EditorPanel, PanelTab } from "../editor/EditorPanel"
+import { LayoutActions } from "../editor/LayoutActions"
 
 export function ItemSetPlan({
   dragHandleRef,
@@ -46,8 +47,6 @@ export function ItemSetPlan({
         dragHandleRef={dragHandleRef}
         isSelected={isSelected}
         layoutIndex={layoutIndex}
-        onDuplicate={onDuplicate}
-        onRemove={onRemove}
         preview={preview}
       />
 
@@ -84,10 +83,13 @@ export function ItemSetPlan({
           title={getLayoutName(layout)}
         >
           {panelTab === "edit" && (
-            <ComponentQuantityFields
-              label="Elementy"
-              name={`layouts.${layoutIndex}.items`}
-            />
+            <div className="flex flex-col gap-4">
+              <ComponentQuantityFields
+                label="Elementy"
+                name={`layouts.${layoutIndex}.items`}
+              />
+              <LayoutActions onDuplicate={onDuplicate} onRemove={onRemove} />
+            </div>
           )}
           {panelTab === "breakdown" && (
             <BreakdownList breakdown={preview?.breakdown} />

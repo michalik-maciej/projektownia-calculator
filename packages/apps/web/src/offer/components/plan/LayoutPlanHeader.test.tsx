@@ -31,8 +31,6 @@ function Harness() {
         dragHandleRef={null}
         isSelected={false}
         layoutIndex={0}
-        onDuplicate={() => {}}
-        onRemove={() => {}}
         preview={undefined}
       />
     </FormProvider>
